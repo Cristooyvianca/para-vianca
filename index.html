@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para mi esposhita 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ff9fc5, #ffd9eb);
+    color: #7a1745;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.pantalla {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.carta {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255,255,255,0.72);
+    border-radius: 30px;
+    padding: 35px 25px;
+    box-shadow: 0 10px 40px rgba(160,40,90,0.25);
+    backdrop-filter: blur(8px);
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 28px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.corazon {
+    font-size: 55px;
+    animation: latir 1.3s infinite;
+}
+
+@keyframes latir {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+.boton {
+    border: none;
+    background: #ff4f91;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 17px;
+    cursor: pointer;
+    margin: 10px;
+    box-shadow: 0 5px 15px rgba(160,40,90,0.25);
+}
+
+.boton:hover {
+    transform: scale(1.05);
+}
+
+.seccion {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 2px solid rgba(255,79,145,0.25);
+}
+
+.contador {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.corazon-flotante {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: subir 6s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.final {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+#sorpresa {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="pantalla">
+
+<div class="carta">
+
+<div class="corazon">💗</div>
+
+<h1>Para mi esposhita</h1>
+
+<h2>Vianca 🌸</h2>
+
+<p>
+Mi niña...
+</p>
+
+<p>
+<strong>
+2 años junto a la persona que quiero para toda mi vida.
+</strong>
+</p>
+
+<button class="boton" onclick="mostrarSorpresa()">
+💌 Tengo algo para ti
+</button>
+
+<div id="sorpresa">
+    <p>
+    Gracias por cada momento, cada sonrisa y cada recuerdo.
+    </p>
+
+    <p>
+    Y aunque pase el tiempo, quiero seguir celebrando
+    cada 19 contigo. 💗
+    </p>
+
+    <p>
+    Te quiero muchísimo, esposhita. 🌷
+    </p>
+</div>
+
+<div class="seccion">
+
+<h2>💞 Cada 19</h2>
+
+<p>
+Cada 19 es un pequeño recordatorio
+de todo lo que hemos vivido juntos.
+</p>
+
+<div class="contador" id="contador">
+Calculando...
+</div>
+
+</div>
+
+<div class="seccion">
+
+<h2>🌸 Para ti</h2>
+
+<p>
+No necesito una fecha especial para quererte,
+pero me gusta que exista un día que nos recuerde
+todo lo que hemos construido.
+</p>
+
+<p class="final">
+💗 Por muchos 19 más, mi niña. 💗
+</p>
+
+</div>
+
+<button class="boton" onclick="crearCorazones()">
+✨ Llenar la pantalla de amor
+</button>
+
+</div>
+</div>
+
+<script>
+
+function mostrarSorpresa() {
+    document.getElementById("sorpresa").style.display = "block";
+}
+
+function siguiente19() {
+
+    const ahora = new Date();
+    let siguiente = new Date(
+        ahora.getFullYear(),
+        ahora.getMonth(),
+        19
+    );
+
+    if (ahora.getDate() >= 19) {
+        siguiente = new Date(
+            ahora.getFullYear(),
+            ahora.getMonth() + 1,
+            19
+        );
+    }
+
+    return siguiente;
+}
+
+function actualizarContador() {
+
+    const ahora = new Date();
+    const fecha = siguiente19();
+
+    const diferencia = fecha - ahora;
+
+    const dias = Math.floor(
+        diferencia / (1000 * 60 * 60 * 24)
+    );
+
+    const horas = Math.floor(
+        (diferencia / (1000 * 60 * 60)) % 24
+    );
+
+    const minutos = Math.floor(
+        (diferencia / (1000 * 60)) % 60
+    );
+
+    const segundos = Math.floor(
+        (diferencia / 1000) % 60
+    );
+
+    document.getElementById("contador").innerHTML =
+        "Faltan 💗 " + dias + " días, " +
+        horas + " horas, " +
+        minutos + " minutos y " +
+        segundos + " segundos para el próximo 19.";
+}
+
+setInterval(actualizarContador, 1000);
+actualizarContador();
+
+function crearCorazones() {
+
+    for (let i = 0; i < 25; i++) {
+
+        const corazon = document.createElement("div");
+
+        corazon.className = "corazon-flotante";
+
+        corazon.innerHTML =
+            ["💗","💕","💖","💘","🌸","✨"]
+            [Math.floor(Math.random() * 6)];
+
+        corazon.style.left =
+            Math.random() * 100 + "vw";
+
+        corazon.style.animationDuration =
+            (4 + Math.random() * 4) + "s";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(() => {
+            corazon.remove();
+        }, 8000);
+    }
+}
+
+setInterval(() => {
+    if (Math.random() > 0.5) {
+        crearCorazones();
+    }
+}, 5000);
+
+</script>
+
+</body>
+  </html>
